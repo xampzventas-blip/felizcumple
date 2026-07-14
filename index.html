@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Joselyn</title>
+    <style>
+        /* Movimiento suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fff0f5; 
+        }
+
+        /* --- PANTALLA 1: BIENVENIDA --- */
+        #inicio {
+            background-color: #ffe4e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; 
+            text-align: center;
+        }
+
+        .imagen-kitty {
+            width: 250px;
+            margin-bottom: 20px;
+        }
+
+        #inicio h1 {
+            color: #d147a3;
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #inicio h3 {
+            color: #ff69b4;
+            font-size: 1.5rem;
+            margin-top: 5px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .boton-ingresar {
+            text-decoration: none;
+            background-color: #ff69b4;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background-color 0.3s;
+        }
+
+        .boton-ingresar:hover {
+            background-color: #ff1493;
+        }
+
+        /* --- CONTENIDO GENERAL --- */
+        #contenido {
+            min-height: 100vh;
+        }
+
+        /* Barra superior con tu logo */
+        .barra-superior {
+            background-color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .titulo-barra {
+            margin-left: 20px;
+            color: #ff69b4;
+            font-size: 1.5rem;
+        }
+
+        /* --- ESTILO GENERAL PARA LAS SECCIONES ENTERAS --- */
+        .seccion-entera {
+            background-color: #ffb6c1;
+            min-height: 100vh; /* Hace que cada sección ocupe toda la pantalla */
+            padding: 40px 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 3px dashed white; /* Una pequeña línea de separación entre secciones */
+        }
+
+        .cabecera-seccion {
+            display: flex;
+            justify-content: space-between; 
+            align-items: flex-start;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .titulo-izq {
+            color: white;
+            font-size: 4rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            text-align: left;
+            line-height: 1.1;
+        }
+
+        /* Estilos del reproductor de música (Solo en la primera) */
+        .reproductor-der {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 15px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .reproductor-der p {
+            margin: 0 0 10px 0 !important;
+            color: #d147a3 !important;
+            font-weight: bold;
+            font-size: 1.1rem !important;
+            background: none !important;
+            padding: 0 !important;
+        }
+
+        /* --- EL RECUADRO DEL MENSAJE Y LOS CORAZONES --- */
+        .mensaje-principal {
+            color: #4a4a4a;
+            font-size: 1.3rem; /* Tamaño de letra ajustado */
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            line-height: 1.8;
+            position: relative; /* Necesario para ubicar los corazones */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Corazones decorativos en las esquinas */
+        .corazon {
+            position: absolute;
+            font-size: 1.8rem;
+        }
+        .c-arriba-izq { top: -15px; left: -15px; }
+        .c-arriba-der { top: -15px; right: -15px; }
+        .c-abajo-izq { bottom: -15px; left: -15px; }
+        .c-abajo-der { bottom: -15px; right: -15px; }
+
+        /* --- IMÁGENES DEBAJO DE LOS MENSAJES --- */
+        .contenedor-imagen-abajo {
+            text-align: center;
+            margin-top: 20px;
+            flex-grow: 1; /* Empuja la imagen un poco hacia abajo si hay espacio */
+        }
+
+        .imagen-abajo {
+            width: 180px; /* Tamaño de la imagen debajo del mensaje */
+            object-fit: contain;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE INICIO -->
+    <div id="inicio">
+        <img src="hellokitty.png" alt="Hello Kitty" class="imagen-kitty">
+        <h1>Bienvenida Joselyn</h1>
+        <h3>Feliz cumpleaños</h3>
+        <a href="#contenido" class="boton-ingresar">Ingresar</a>
+    </div>
+
+    <!-- EL REGALO -->
+    <div id="contenido">
+        
+        <!-- Barra fija con logo -->
+        <div class="barra-superior">
+            <img src="personaje.png" alt="Mi logo" class="logo">
+            <h3 class="titulo-barra">Para Joselyn</h3>
+        </div>
+
+        <!-- SECCIÓN 1: FELIZ CUMPLEAÑOS -->
+        <div class="seccion-entera" id="seccion-cumple">
+            
+            <div class="cabecera-seccion">
+                <h2 class="titulo-izq">Feliz<br>cumpleaños</h2>
+                
+                <div class="reproductor-der">
+                    <p>🎵 Los Parras - Por verte feliz</p>
+                    <audio controls>
+                        <source src="cancion.mp3" type="audio/mpeg">
+                        Tu navegador no soporta el reproductor de audio.
+                    </audio>
+                </div>
+            </div>
+
+            <div class="mensaje-principal">
+                <span class="corazon c-arriba-izq">💖</span>
+                <span class="corazon c-arriba-der">💕</span>
+                <span class="corazon c-abajo-izq">💕</span>
+                <span class="corazon c-abajo-der">💖</span>
+                Bueno mi niña hermosa hoy es su cumpleaños y quiero desearle toda la felocidad del mundo,no se si sigamos juntos 
+                pero lo que si es que te deseo lo mejor para ti y tu familia que tienes a un hermano con una pinta de q me va a 
+                robar pero se que es una buena persona y espero que puedas cumplir todas tus metas y eres una niña muy hermosa no dejes que nadie
+                te diga lo contrario y si te dicen algo o pasa algo sabes que siempre puedes confiar en mi 
+            </div>
+
+            <div class="contenedor-imagen-abajo">
+                <!-- Puedes cambiar 'hellokitty.png' si tienes otra imagen distinta para esta sección -->
+                <img src="hellokitty.png" alt="Kitty Cumpleaños" class="imagen-abajo">
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: POR SI ESTAMOS JUNTOS -->
+        <div class="seccion-entera">
+            
+            <div class="cabecera-seccion">
+                <h2 class="titulo-izq">Por si<br>estamos juntos</h2>
+            </div>
+
+            <div class="mensaje-principal">
+                <span class="corazon c-arriba-izq">💖</span>
+                <span class="corazon c-arriba-der">💕</span>
+                <span class="corazon c-abajo-izq">💕</span>
+                <span class="corazon c-abajo-der">💖</span>
+                wenasss la verdad nose cuantos meses llevamos juntos pero dejame decirte que si estamos juntos soy el hombre mas feliz del mundo 
+                eres una gran chica,una gran mujer,y como tu me haces feliz a mi yo intentare hacerte la mujer mas feliz del mundo
+                bueno eso y te amo mucho.
+            </div>
+
+            <div class="contenedor-imagen-abajo">
+                <!-- Puedes cambiar 'hellokitty.png' si tienes otra imagen distinta para esta sección -->
+                <img src="hellokitty.png" alt="Kitty Juntos" class="imagen-abajo">
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: POR SI NO ESTAMOS JUNTOS -->
+        <div class="seccion-entera">
+            
+            <div class="cabecera-seccion">
+                <h2 class="titulo-izq">Por si no<br>estamos juntos</h2>
+            </div>
+
+            <div class="mensaje-principal">
+                <span class="corazon c-arriba-izq">💖</span>
+                <span class="corazon c-arriba-der">💕</span>
+                <span class="corazon c-abajo-izq">💕</span>
+                <span class="corazon c-abajo-der">💖</span>
+                holaap jsjsjs bueno mejor hombre precavido que lamentar bueno si es que estas leyendo esto es porque no todo salio muy bien y es lo mas posible 
+                pero dejame desearte un dia increible que la pases con tu familia y que bueno aunque no estemos juntos puedes contar conmigo para lo que necesites
+                 y recordarte que siempre te querre niña preciosa .
+            </div>
+
+            <div class="contenedor-imagen-abajo">
+                <!-- Puedes cambiar 'hellokitty.png' si tienes otra imagen distinta para esta sección -->
+                <img src="hellokitty.png" alt="Kitty Separados" class="imagen-abajo">
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
